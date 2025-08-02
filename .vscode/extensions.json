@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "ms-vscode.vscode-typescript-next",
+    "naumovs.color-highlight",
+    "streetsidesoftware.code-spell-checker",
+    "wix.vscode-import-cost",
+    "GitHub.copilot",
+    "eamodio.gitlens",
+    "mhutchie.git-graph"
+  ]
+}

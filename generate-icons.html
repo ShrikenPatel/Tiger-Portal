@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .preview {
+            margin: 20px 0;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .icon-preview {
+            text-align: center;
+        }
+        .icon-preview img {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>Click the button below to generate PWA icons.</p>
+    
+    <button id="generate">Generate Icons</button>
+    
+    <div class="preview">
+        <div class="icon-preview">
+            <h3>192x192</h3>
+            <canvas id="icon192" width="192" height="192"></canvas>
+            <p><a id="download192" download="pwa-192x192.png">Download 192x192</a></p>
+        </div>
+        <div class="icon-preview">
+            <h3>512x512</h3>
+            <canvas id="icon512" width="512" height="512"></canvas>
+            <p><a id="download512" download="pwa-512x512.png">Download 512x512</a></p>
+        </div>
+    </div>
+
+    <script>
+        function generateIcon(size, text) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#0A0A0A';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw a cyberpunk-style T
+            ctx.fillStyle = '#00F0FF';
+            const padding = size * 0.2;
+            const center = size / 2;
+            
+            // T shape
+            const barHeight = size * 0.15;
+            const stemWidth = size * 0.15;
+            
+            // Horizontal bar
+            ctx.fillRect(padding, padding + (size * 0.25), size - (padding * 2), barHeight);
+            
+            // Vertical stem
+            ctx.fillRect(center - (stemWidth/2), padding + (size * 0.25), stemWidth, size - (padding * 2) - (size * 0.25));
+            
+            // Add some cyberpunk elements
+            ctx.strokeStyle = '#FF2A6D';
+            ctx.lineWidth = size * 0.02;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding + (size * 0.25) + barHeight);
+            ctx.lineTo(center - (stemWidth/2), padding + (size * 0.25) + barHeight);
+            ctx.lineTo(center, size - padding);
+            ctx.lineTo(center + (stemWidth/2), padding + (size * 0.25) + barHeight);
+            ctx.lineTo(size - padding, padding + (size * 0.25) + barHeight);
+            ctx.stroke();
+            
+            return canvas;
+        }
+        
+        function setupCanvas(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            const icon = generateIcon(size, 'TA');
+            ctx.drawImage(icon, 0, 0);
+            return canvas.toDataURL('image/png');
+        }
+        
+        document.getElementById('generate').addEventListener('click', function() {
+            // Generate 192x192 icon
+            const icon192Url = setupCanvas('icon192', 192);
+            document.getElementById('download192').href = icon192Url;
+            
+            // Generate 512x512 icon
+            const icon512Url = setupCanvas('icon512', 512);
+            document.getElementById('download512').href = icon512Url;
+            
+            // Enable downloads
+            document.getElementById('download192').style.display = 'block';
+            document.getElementById('download512').style.display = 'block';
+        });
+        
+        // Initialize with placeholders
+        setupCanvas('icon192', 192);
+        setupCanvas('icon512', 512);
+    </script>
+</body>
+</html>

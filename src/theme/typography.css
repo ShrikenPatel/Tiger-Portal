@@ -1,0 +1,280 @@
+/* Typography Styles for Orange Theme */
+
+/* Base Typography */
+body {
+  @apply text-text-default;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.8;
+  color: var(--color-text);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-kerning: normal;
+  font-kerning: normal;
+  text-shadow: 0 0 1px rgba(0,0,0,0.1);
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display tracking-tight;
+  color: var(--color-text);
+  margin: 1.2em 0 0.6em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 800;  /* Even bolder for better visibility */
+  word-wrap: break-word;
+  text-rendering: optimizeLegibility;
+  text-shadow: 0 0 1px rgba(0,0,0,0.1);
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+h1 { 
+  @apply text-4xl md:text-5xl;
+  color: var(--color-text);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h2 { 
+  @apply text-3xl md:text-4xl;
+  color: var(--color-text);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h3 { 
+  @apply text-2xl md:text-3xl;
+  color: var(--color-text);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h4 { 
+  @apply text-xl md:text-2xl;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+h5 { 
+  @apply text-lg md:text-xl;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h6 { 
+  @apply text-base md:text-lg;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Paragraphs */
+p {
+  @apply text-base;
+  color: var(--color-text);
+  max-width: 65ch;
+  margin: 0 0 1.5rem;
+  font-weight: 500;  /* Bolder for better visibility */
+  line-height: 1.9;  /* More line height for better readability */
+  letter-spacing: 0.02em;  /* Slightly more letter spacing */
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  word-wrap: break-word;
+  hyphens: auto;
+  text-shadow: 0 0 1px rgba(0,0,0,0.1);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+  font-weight: 600;  /* Bolder links */
+  -webkit-text-decoration-skip: ink;
+  text-decoration-skip-ink: auto;
+  text-decoration-thickness: 1.5px;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* Text utilities */
+.text-muted {
+  color: var(--color-text-tertiary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* Font weights */
+.font-light {
+  font-weight: 300;
+}
+
+.font-regular {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Links */
+a {
+  @apply text-primary hover:text-primary-dark transition-colors duration-200 font-medium;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Lists */
+ul, ol {
+  @apply my-4 pl-6;
+  color: var(--color-text);
+}
+
+ul {
+  @apply list-disc;
+}
+
+ol {
+  @apply list-decimal;
+}
+
+li {
+  @apply my-2 text-text-default;
+  color: var(--color-text);
+}
+
+/* Blockquotes */
+blockquote {
+  @apply border-l-4 border-primary pl-4 py-2 my-4 italic text-text-secondary;
+  border-color: var(--color-primary);
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  padding: 1rem;
+  border-radius: 0.25rem;
+}
+
+blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Code */
+code {
+  @apply font-mono px-2 py-1 rounded text-sm;
+  background-color: var(--color-background-tertiary);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border-light);
+}
+
+pre {
+  @apply p-4 rounded-lg overflow-x-auto my-4;
+  background-color: var(--color-background-tertiary);
+  border: 1px solid var(--color-border-light);
+}
+
+pre code {
+  @apply bg-transparent p-0 border-0;
+  color: var(--color-text);
+}
+
+/* Text Utilities */
+.text-muted {
+  @apply text-text-muted;
+  color: var(--color-text-muted);
+}
+
+.text-primary {
+  @apply text-primary;
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  @apply text-secondary;
+  color: var(--color-secondary);
+}
+
+.text-accent {
+  @apply text-accent;
+  color: var(--color-accent);
+}
+
+/* Text Sizes */
+.text-xs { @apply text-xs; }
+.text-sm { @apply text-sm; }
+.text-base { @apply text-base; }
+.text-lg { @apply text-lg; }
+.text-xl { @apply text-xl; }
+.text-2xl { @apply text-2xl; }
+.text-3xl { @apply text-3xl; }
+.text-4xl { @apply text-4xl; }
+.text-5xl { @apply text-5xl; }
+.text-6xl { @apply text-6xl; }
+
+/* Text Weights */
+.font-light { @apply font-light; }
+.font-normal { @apply font-normal; }
+.font-medium { @apply font-medium; }
+.font-semibold { @apply font-semibold; }
+.font-bold { @apply font-bold; }
+
+/* Text Alignment */
+.text-left { @apply text-left; }
+.text-center { @apply text-center; }
+.text-right { @apply text-right; }
+.text-justify { @apply text-justify; }
+
+/* Text Colors */
+.text-orange { @apply text-orange-600; }
+.text-orange-light { @apply text-orange-400; }
+.text-orange-dark { @apply text-orange-800; }
+
+/* Status Colors */
+.text-success { @apply text-green-600; }
+.text-warning { @apply text-yellow-600; }
+.text-danger { @apply text-red-600; }
+.text-info { @apply text-blue-600; }
+
+/* Background Colors */
+.bg-surface { @apply bg-background-surface; }
+.bg-surface-light { @apply bg-background-light; }
+.bg-surface-dark { @apply bg-background-dark; }
+
+/* Dark mode overrides */
+.dark .text-orange { @apply text-orange-400; }
+.dark .text-orange-light { @apply text-orange-300; }
+.dark .text-orange-dark { @apply text-orange-500; }
+
+.dark .text-success { @apply text-green-400; }
+.dark .text-warning { @apply text-yellow-400; }
+.dark .text-danger { @apply text-red-400; }
+.dark .text-info { @apply text-blue-400; }

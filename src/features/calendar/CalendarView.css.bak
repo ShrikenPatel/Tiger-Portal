@@ -1,0 +1,94 @@
+.react-calendar-custom {
+  width: 100%;
+  max-width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  line-height: 1.5;
+  color: white;
+}
+
+.react-calendar-custom .react-calendar__navigation {
+  display: flex;
+  margin-bottom: 1em;
+}
+
+.react-calendar-custom .react-calendar__navigation button {
+  min-width: 44px;
+  background: none;
+  color: white;
+  border: none;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.react-calendar-custom .react-calendar__navigation button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.react-calendar-custom .react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 0.75em;
+  color: #9ca3af;
+  margin-bottom: 0.5em;
+}
+
+.react-calendar-custom .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+.react-calendar-custom .react-calendar__month-view__weekdays__weekday {
+  padding: 0.5em 0;
+}
+
+.react-calendar-custom .react-calendar__tile {
+  max-width: 100%;
+  text-align: center;
+  padding: 0.5em 0.25em;
+  background: none;
+  border: none;
+  color: white;
+  position: relative;
+}
+
+.react-calendar-custom .react-calendar__tile:enabled:hover,
+.react-calendar-custom .react-calendar__tile:enabled:focus {
+  background: rgba(59, 130, 246, 0.5);
+  border-radius: 4px;
+  color: white;
+}
+
+.react-calendar-custom .react-calendar__tile--now {
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 4px;
+}
+
+.react-calendar-custom .react-calendar__tile--active {
+  background: #3b82f6;
+  color: white;
+  border-radius: 4px;
+}
+
+.react-calendar-custom .react-calendar__tile--active:enabled:hover,
+.react-calendar-custom .react-calendar__tile--active:enabled:focus {
+  background: #2563eb;
+}
+
+/* Holiday dot indicator */
+.react-calendar-custom .react-calendar__tile--hasActive {
+  position: relative;
+}
+
+.react-calendar-custom .react-calendar__tile--hasActive:after {
+  content: '•';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ef4444;
+  font-size: 1.5em;
+  line-height: 1;
+}

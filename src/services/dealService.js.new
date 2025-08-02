@@ -1,0 +1,34 @@
+// Get all deal updates
+async getAllDealUpdates() {
+  try {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!user) return [];
+
+    // Try to fetch deal updates
+    const { data, error } = await supabase
+      .from('deal_updates')
+      .select(`
+        *,
+        tiger_deals!inner(
+          id,
+          user_id
+        )
+      `)
+      .eq('tiger_deals.user_id', user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      if (error.code === '42P01') { // Table doesn't exist
+        console.warn('deal_updates table does not exist');
+        return [];
+      }
+      throw error;
+    }
+    
+    return data || [];
+  } catch (error) {
+    console.error('Error in getAllDealUpdates:', error);
+    return []; // Return empty array on error
+  }
+},
